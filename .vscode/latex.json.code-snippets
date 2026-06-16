@@ -1,0 +1,290 @@
+{
+    // Place your snippets for latex here. Each snippet is defined under a snippet name and has a prefix, body and
+    // description. The prefix is what is used to trigger the snippet and the body will be expanded and inserted. Possible variables are:
+    // $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. Placeholders with the
+    // same ids are connected.
+    // Example:
+    // "Print to console": {
+    // 	"prefix": "log",
+    // 	"body": [
+    // 		"console.log('$1');",
+    // 		"$2"
+    // 	],
+    // 	"description": "Log output to console"
+    // }
+    "deviding-line": {
+        "prefix": "dividing-line",
+        "body": [
+            "% -------------------------------------------------------- % "
+        ],
+        "description": "区切り線"
+    },
+    "itemize": {
+        "prefix": "itemize",
+        "body": [
+            "\\begin{itemize}",
+            "    \\item $1",
+            "\\end{itemize}"
+        ],
+        "description": "箇条書き"
+    },
+    "input-soruce-code": {
+        "prefix": "input-source-code",
+        "body": [
+            "\\begin{figure}[htbp]",
+            "    \\centering",
+            "    \\lstinputlisting[caption=$1, label=list:$2]{$3}",
+            "\\end{figure}"
+        ],
+        "description": "ソースコードの読み込み"
+    },
+    "source-code": {
+        "prefix": "source-code",
+        "body": [
+            "\\begin{figure}[htbp]",
+            "\\begin{lstlisting}[language=$1, caption={$2}, label={list:$3}]",
+            "$4",
+            "\\end{lstlisting}",
+            "\\end{figure}"
+        ],
+        "description": "ソースコード"
+    },
+    "minted-source-code": {
+        "prefix": "minted-source-code",
+        "body": [
+            "\\begin{listing}[htbp]",
+            "\\begin{minted}[bgcolor=bg]{$1}",
+            "$2",
+            "\\end{minted}",
+            "\\caption{$3}",
+            "\\label{list:$4}",
+            "\\end{listing}"
+        ],
+        "description": "色付きソースコード"
+    },
+    "figure": {
+        "prefix": "figure",
+        "body": [
+            "\\begin{figure}[tb]",
+            "  \\centering",
+            "  \\includegraphics[clip,width=$1]{assets/$2.png}",
+            "  \\caption{$3}",
+            "  \\label{fig:$4}",
+            "\\end{figure}"
+        ],
+        "description": "図"
+    },
+    "row-figure": {
+        "prefix": "row-figure",
+        "body": [
+            "\\begin{figure}[tb]",
+            " \\begin{minipage}{0.5hsize}",
+            "  \\centering",
+            "  \\includegraphics[width=70mm]{$1}",
+            "  \\caption{$2}",
+            "  \\label{fig:$3}",
+            " \\end{minipage}",
+            " \\begin{minipage}{0.5hsize}",
+            "  \\centering",
+            "  \\includegraphics[width=70mm]{$4}",
+            "  \\caption{$5}",
+            "  \\label{fig:$6}",
+            " \\end{minipage}",
+            "\\end{figure}"
+        ],
+        "description": "横並びの図"
+    },
+    "Figure - Side by Side (2 Graphs)": {
+        "prefix": "fig-horizontal",
+        "body": [
+            "\\begin{figure}[tb]",
+            "  \\centering",
+            "  \\begin{minipage}{0.48\\linewidth}",
+            "    \\centering",
+            "    \\includegraphics[width=\\linewidth]{${1:image1.png}}",
+            "    \\caption{${2:Caption 1}}",
+            "    \\label{fig:${3:label1}}",
+            "  \\end{minipage}",
+            "  \\hfill",
+            "  \\begin{minipage}{0.48\\linewidth}",
+            "    \\centering",
+            "    \\includegraphics[width=\\linewidth]{${4:image2.png}}",
+            "    \\caption{${5:Caption 2}}",
+            "    \\label{fig:${6:label2}}",
+            "  \\end{minipage}",
+            "  \\caption{${7:Overall Caption}}",
+            "  \\label{fig:${8:overall_label}}",
+            "\\end{figure}"
+        ],
+        "description": "2枚の図を横に並べるスニペット（minipage使用）"
+    },
+    "Figure - Stacked Vertically (2 Graphs)": {
+        "prefix": "fig-vertical",
+        "body": [
+            "\\begin{figure}[tb]",
+            "  \\centering",
+            "  \\begin{minipage}{\\linewidth}",
+            "    \\centering",
+            "    \\includegraphics[width=${1:0.8}\\linewidth]{${2:image1.png}}",
+            "    \\caption{${3:Caption 1}}",
+            "    \\label{fig:${4:label1}}",
+            "  \\end{minipage}",
+            "  \\\\[20pt]",
+            "  \\begin{minipage}{\\linewidth}",
+            "    \\centering",
+            "    \\includegraphics[width=${1:0.8}\\linewidth]{${5:image2.png}}",
+            "    \\caption{${6:Caption 2}}",
+            "    \\label{fig:${7:label2}}",
+            "  \\end{minipage}",
+            "  \\caption{${8:Overall Caption}}",
+            "  \\label{fig:${9:overall_label}}",
+            "\\end{figure}"
+        ],
+        "description": "2枚の図を縦に並べるスニペット（minipage使用）"
+    },
+    "formula": {
+        "prefix": "formula",
+        "body": [
+            "\\begin{eqnarray}",
+            "  $1",
+            "\\end{eqnarray}"
+        ],
+        "description": "数式"
+    },
+    "Subfigure - Side by Side (Horizontal)": {
+        "prefix": "fig-sub-h",
+        "body": [
+            "\\begin{figure}[tb]",
+            "  \\centering",
+            "  \\begin{subfigure}{0.48\\linewidth}",
+            "    \\centering",
+            "    \\includegraphics[width=\\linewidth]{${1:image1.png}}",
+            "    \\caption{${2:Sub-caption 1}}",
+            "    \\label{fig:${3:label1}}",
+            "  \\end{subfigure}",
+            "  \\hfill",
+            "  \\begin{subfigure}{0.48\\linewidth}",
+            "    \\centering",
+            "    \\includegraphics[width=\\linewidth]{${4:image2.png}}",
+            "    \\caption{${5:Sub-caption 2}}",
+            "    \\label{fig:${6:label2}}",
+            "  \\end{subfigure}",
+            "  \\caption{${7:Overall Main Caption}}",
+            "  \\label{fig:${8:overall_label}}",
+            "\\end{figure}"
+        ],
+        "description": "subcaptionパッケージを使用した横並びの図(a, b)"
+    },
+    "Subfigure - Stacked (Vertical)": {
+        "prefix": "fig-sub-v",
+        "body": [
+            "\\begin{figure}[tb]",
+            "  \\centering",
+            "  \\begin{subfigure}{\\linewidth}",
+            "    \\centering",
+            "    \\includegraphics[width=${1:0.8}\\linewidth]{${2:image1.png}}",
+            "    \\caption{${3:Sub-caption 1}}",
+            "    \\label{fig:${4:label1}}",
+            "  \\end{subfigure}",
+            "  \\\\[20pt]",
+            "  \\begin{subfigure}{\\linewidth}",
+            "    \\centering",
+            "    \\includegraphics[width=${1:0.8}\\linewidth]{${5:image2.png}}",
+            "    \\caption{${6:Sub-caption 2}}",
+            "    \\label{fig:${7:label2}}",
+            "  \\end{subfigure}",
+            "  \\caption{${8:Overall Main Caption}}",
+            "  \\label{fig:${9:overall_label}}",
+            "\\end{figure}"
+        ],
+        "description": "subcaptionパッケージを使用した縦並びの図(a, b)"
+    },
+    "Luakatex_Physics_Report":{
+			"prefix": "report_phy",
+			"body": [
+			"% !TEX program = lualatex",
+			"\\documentclass[11pt,a4paper]{ltjsarticle}",
+			"%",
+			"\\usepackage{amsmath,amssymb}",
+			"\\usepackage{bm}",
+			"\\usepackage{graphicx}",
+			"\\usepackage{ascmac}",
+			"\\usepackage{tikz}",
+			"\\usepackage{subcaption}",
+			"\usepackage{physics}",
+			"\usepackage[margin=25mm]{geometry}",
+			"\usepackage[section]{placeins}",
+			"%",
+			"%geometryで置換",
+			"%\\setlength{\\textwidth}{\\fullwidth}",
+			"%\\setlength{\\textheight}{40\\baselineskip}",
+			"%\\addtolength{\\textheight}{\\topskip}",
+			"%\\setlength{\\voffset}{-0.2in}",
+			"%\\setlength{\\topmargin}{0pt}",
+			"%\\setlength{\\headheight}{0pt}",
+			"%\\setlength{\\headsep}{0pt}",
+			"%",
+			"\\title{...}",
+			"\\author{...}",
+			"\\date{\\today}",
+			"\\begin{document}",
+			"\\maketitle",
+			"%",
+			"\\section{...}",
+			"%",
+			"\\end{document}"
+			]
+		
+		},
+		"LuaLaTeX Beamer Metropolis": {
+			"prefix": "beamerlualatex",
+			"body": [
+				"% !TEX program = lualatex",
+				"\\documentclass{beamer}",
+				"%\\documentclass[aspectratio=169]{beamer}%縦横比16:9",
+
+				"\\usepackage{luatexja} % Beamer単体では日本語を出力できないのでこれを使う",
+				"\\usepackage{tcolorbox}",
+				"\\renewcommand{\\kanjifamilydefault}{\\gtdefault} % 漢字をゴシック体に指定",
+				"\\usefonttheme{professionalfonts}% Beamerによる数式フォントの置き換えを阻止 ",
+				"\\usetheme{metropolis} % usepackageじゃなくてusethemeだから注意",
+				"",
+				"\\usepackage{amsmath,amssymb}",
+				"\\usepackage{bm}",
+				"\\usepackage{graphicx}",
+				"\\usepackage{ascmac}",
+				"",
+				"% --- ページ設定 (必要に応じて調整) ---",
+				"% Beamerでは通常これらの設定は不要ですが、含めることもできます",
+				"% \\setlength{\\textwidth}{\\fullwidth}",
+				"% \\setlength{\\textheight}{40\\baselineskip}",
+				"% \\addtolength{\\textheight}{\\topskip}",
+				"% \\setlength{\\voffset}{-0.2in}",
+				"% \\setlength{\\topmargin}{0pt}",
+				"% \\setlength{\\headheight}{0pt}",
+				"% \\setlength{\\headsep}{0pt}",
+				"",
+				"\\newcommand{\\divergence}{\\mathrm{div}\\,}  %ダイバージェンス",
+				"\\newcommand{\\grad}{\\mathrm{grad}\\,}  %グラディエント",
+				"\\newcommand{\\rot}{\\mathrm{rot}\\,}  %ローテーション",
+				"",
+				"\\title{${1:テストスライド}}",
+				"\\author{${2:発表者名}}",
+				"\\date{\\today}",
+				"",
+				"\\begin{document}",
+				"",
+				"\\begin{frame}",
+				"  \\maketitle",
+				"\\end{frame}",
+				"",
+				"\\section{${3:セクション1}}",
+				"\\begin{frame}{${4:フレームタイトル}}",
+				"  ${5:ここに内容を記述}",
+				"\\end{frame}",
+				"",
+				"\\end{document}"
+			],
+			"description": "LuaLaTeXを使った日本語対応のBeamer (Metropolisテーマ) テンプレート"
+		}
+}
